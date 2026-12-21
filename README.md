@@ -85,11 +85,27 @@ todo_app/
 ### データベースの準備
 
 1. SQLiteをインストールする
-2. プロジェクト直下の `database/schema.sql` を実行する
-3. データベースを作成し、テーブルを準備する
+2. プロジェクト直下の `database/schema.sql` を実行し、テーブルを作成する
+3. 作成したデータベースファイルの保存先を確認する
 
-※データベースの接続先は、バックエンドのローカル設定ファイルで指定してください。
+### データベースの接続設定
 
+バックエンドの以下の場所に `application-local.properties` を作成します。
+
+`backend/src/main/resources/application-local.properties`
+
+以下の内容を記載してください。
+
+```properties
+spring.datasource.url=jdbc:sqlite:C:/path/to/todo_app.db
+spring.datasource.driver-class-name=org.sqlite.JDBC
+```
+
+※ `C:/path/to/todo_app.db` は、実際に作成したデータベースファイルの絶対パスに変更してください。
+
+IntelliJ IDEAの実行設定で、Active profilesを `local` に設定してからSpring Bootを起動してください。
+
+※ `application-local.properties` は各自の環境に合わせて作成するファイルです。
 ### バックエンドの起動
 
 1. `backend` フォルダを開く
