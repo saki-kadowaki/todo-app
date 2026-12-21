@@ -82,10 +82,21 @@ todo_app/
 - Node.js
 - SQLite
 
+### データベースの準備
+
+1. SQLiteをインストールする
+2. プロジェクト直下の `database/schema.sql` を実行する
+3. データベースを作成し、テーブルを準備する
+
+※データベースの接続先は、バックエンドのローカル設定ファイルで指定してください。
+
 ### バックエンドの起動
 
 1. `backend` フォルダを開く
-2. Spring Bootアプリケーションを起動する
+2. IntelliJ IDEAでプロジェクトを開く
+3. `TodoappApplication.java` を実行する
+
+Spring Bootが起動したら、バックエンドの準備は完了です。
 
 ### フロントエンドの起動
 
